@@ -1,119 +1,106 @@
-/* ===== Palette ===== */
-:root {
-  --blanc:      #f5f2f4;  /* fond de page */
-  --gris-clair: #d7d8dd;  /* boîtier */
-  --rose:       #f3cfd7;  /* touches opérateurs */
-  --rose-pale:  #f8e4e9;  /* écran */
-  --mauve:      #c9c3cf;  /* fonctions scientifiques */
-  --texte:      #4a4553;  /* texte foncé dérivé du mauve */
-  --texte-doux: #7d7787;
-}
+/* Page principale  */
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 16px;
-  background: var(--blanc);
-  font-family: "Segoe UI", Roboto, Arial, sans-serif;
-  color: var(--texte);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f5f2f4;
+    font-family: Arial, sans-serif;
+    color: #4a4553;
+    padding: 16px;
 }
 
-/* ===== Boîtier ===== */
+/* Boitier */
+
 .calculatrice {
-  width: 100%;
-  max-width: 420px;
-  padding: 20px;
-  background: var(--gris-clair);
-  border-radius: 24px;
-  box-shadow: 0 12px 30px rgba(74, 69, 83, 0.18);
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    background-color: #d7d8dd;
+    border-radius: 24px;
 }
 
-/* ===== Écran ===== */
+/*  Ecran  */
+
 .ecran {
-  background: var(--rose-pale);
-  border-radius: 14px;
-  padding: 14px 16px;
-  text-align: right;
-  min-height: 96px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  overflow: hidden;
+    background-color: #f8e4e9;
+    border-radius: 14px;
+    padding: 14px;
+    text-align: right;
+    min-height: 96px;
 }
 
 .historique {
-  min-height: 20px;
-  font-size: 0.9rem;
-  color: var(--texte-doux);
-  word-break: break-all;
+    font-size: 14px;
+    color: #7d7787;
 }
 
 .affichage {
-  font-size: 2rem;
-  font-weight: 600;
-  word-break: break-all;
+    font-size: 32px;
+    font-weight: bold;
 }
 
-/* ===== Bouton mode ===== */
+/*  Bouton mode */
+
 .mode {
-  margin: 12px 0;
+    margin: 12px 0;
 }
 
 .mode-btn {
-  width: 70px;
-  height: 34px;
-  font-size: 0.85rem;
-  background: var(--mauve);
+    width: 70px;
+    height: 34px;
+    font-size: 14px;
+    background-color: #c9c3cf;
+    border: none;
+    border-radius: 8px;
 }
 
-/* ===== Grille des touches ===== */
+/* Grille des touches  */
 .touches {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
 }
-
+/*  Boutons */
 .btn {
-  height: 52px;
-  border: none;
-  border-radius: 12px;
-  background: var(--blanc);
-  color: var(--texte);
-  font-size: 1.05rem;
-  font-family: inherit;
-  cursor: pointer;
-  transition: transform 0.1s, filter 0.15s;
+    height: 52px;
+    border: none;
+    border-radius: 12px;
+    background-color: #f5f2f4;
+    color: #4a4553;
+    font-size: 17px;
+    cursor: pointer;
 }
 
-.btn:hover  { filter: brightness(0.96); }
-.btn:active { transform: scale(0.95); }
-.btn:focus-visible {
-  outline: 3px solid var(--texte);
-  outline-offset: 2px;
+/*  Couleurs des boutons */
+.sci {
+    background-color: #c9c3cf;
 }
 
-.sci    { background: var(--mauve); font-size: 0.95rem; }
-.op     { background: var(--rose); }
-.action { background: var(--rose-pale); }
+.op {
+    background-color: #f3cfd7;
+}
+
+.action {
+    background-color: #f8e4e9;
+}
 
 .egal {
-  grid-column: span 5;
-  background: var(--texte);
-  color: var(--blanc);
-  font-size: 1.3rem;
+    grid-column: span 5;
+    background-color: #7c748a;
+    color: white;
+    font-size: 21px;
 }
 
-/* ===== Mobile ===== */
-@media (max-width: 380px) {
-  .calculatrice { padding: 12px; }
-  .btn { height: 46px; font-size: 0.95rem; }
-  .affichage { font-size: 1.6rem; }
+
+
+.btn:hover {
+    opacity: 0.8;
 }
