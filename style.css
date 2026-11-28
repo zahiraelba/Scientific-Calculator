@@ -1,11 +1,9 @@
-/* Page principale  */
-
+/* Page principale */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
 body {
     min-height: 100vh;
     display: flex;
@@ -15,92 +13,236 @@ body {
     font-family: Arial, sans-serif;
     color: #4a4553;
     padding: 16px;
+    transition: 0.3s;
 }
-
 /* Boitier */
-
 .calculatrice {
     width: 100%;
-    max-width: 420px;
+    max-width: 480px;
     padding: 20px;
     background-color: #d7d8dd;
     border-radius: 24px;
+    transition: 0.3s;
 }
-
-/*  Ecran  */
-
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.header h1 {
+    font-size: 22px;
+    color: #4a4553;
+}
+.header p {
+    font-size: 13px;
+    color: #7d7787;
+    margin-top: 5px;
+}
+/* Bouton thème */
+.theme-btn {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background-color: #f8e4e9;
+    font-size: 20px;
+    cursor: pointer;
+}
+/* Ecran */
 .ecran {
     background-color: #f8e4e9;
     border-radius: 14px;
     padding: 14px;
     text-align: right;
-    min-height: 96px;
+    min-height: 100px;
+    margin-bottom: 15px;
 }
-
 .historique {
     font-size: 14px;
     color: #7d7787;
+    min-height: 20px;
 }
-
 .affichage {
-    font-size: 32px;
+    font-size: 30px;
     font-weight: bold;
+    color: #4a4553;
+    overflow-wrap: anywhere;
+    min-height: 40px;
 }
-
-/*  Bouton mode */
-
-.mode {
-    margin: 12px 0;
+/* Boutons AC et DEL */
+.ecran-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: 10px;
 }
-
-.mode-btn {
-    width: 70px;
-    height: 34px;
-    font-size: 14px;
-    background-color: #c9c3cf;
+.ecran-actions button {
+    padding: 6px 14px;
     border: none;
-    border-radius: 8px;
+    border-radius: 7px;
+    background-color: #c9c3cf;
+    color: #4a4553;
+    cursor: pointer;
 }
-
-/* Grille des touches  */
+/* Options mémoire */
+.options {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.memory {
+    background-color: #c9c3cf;
+    font-size: 13px;
+}
+.mode-btn {
+    background-color: #f3cfd7;
+    font-size: 13px;
+}
+/* Grille des touches */
 .touches {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 8px;
 }
-/*  Boutons */
+/* Boutons */
 .btn {
-    height: 52px;
+    height: 48px;
     border: none;
     border-radius: 12px;
     background-color: #f5f2f4;
     color: #4a4553;
-    font-size: 17px;
+    font-size: 15px;
     cursor: pointer;
+    transition: 0.2s;
 }
-
-/*  Couleurs des boutons */
+/* Couleurs des boutons */
 .sci {
     background-color: #c9c3cf;
 }
-
 .op {
     background-color: #f3cfd7;
 }
-
 .action {
     background-color: #f8e4e9;
 }
-
 .egal {
     grid-column: span 5;
     background-color: #7c748a;
     color: white;
-    font-size: 21px;
+    font-size: 22px;
 }
-
-
-
+/* Effet au survol */
 .btn:hover {
     opacity: 0.8;
+    transform: scale(1.03);
+}
+/* Historique */
+.historique-section {
+    margin-top: 22px;
+    padding: 12px;
+    background-color: #f8e4e9;
+    border-radius: 12px;
+}
+.historique-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.historique-header h2 {
+    font-size: 16px;
+    color: #4a4553;
+}
+.clear-history {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 7px;
+    background-color: #c9c3cf;
+    color: #4a4553;
+    cursor: pointer;
+}
+#liste-historique {
+    list-style: none;
+}
+#liste-historique li {
+    padding: 8px;
+    margin-top: 5px;
+    background-color: #f5f2f4;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+}
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 12px;
+    color: #7d7787;
+}
+/* MODE SOMBRE */
+body.dark {
+    background-color: #25232b;
+    color: #f5f2f4;
+}
+body.dark .calculatrice {
+    background-color: #393640;
+}
+body.dark .header h1 {
+    color: #f8e4e9;
+}
+body.dark .header p {
+    color: #c9c3cf;
+}
+body.dark .ecran {
+    background-color: #25232b;
+}
+body.dark .affichage {
+    color: #f8e4e9;
+}
+body.dark .historique {
+    color: #c9c3cf;
+}
+body.dark .btn {
+    background-color: #514c59;
+    color: #f5f2f4;
+}
+body.dark .sci,
+body.dark .memory {
+    background-color: #625b6b;
+}
+body.dark .op,
+body.dark .mode-btn {
+    background-color: #8b6878;
+}
+body.dark .action,
+body.dark .theme-btn {
+    background-color: #725b70;
+}
+body.dark .egal {
+    background-color: #a47c91;
+    color: white;
+}
+body.dark .historique-section {
+    background-color: #25232b;
+}
+body.dark .historique-header h2 {
+    color: #f8e4e9;
+}
+body.dark #liste-historique li {
+    background-color: #514c59;
+    color: white;
+}
+body.dark .clear-history {
+    background-color: #625b6b;
+    color: white;
+}
+body.dark footer {
+    color: #c9c3cf;
+}
+body.dark .ecran-actions button {
+    background-color: #625b6b;
+    color: white;
 }

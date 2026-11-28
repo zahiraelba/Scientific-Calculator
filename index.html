@@ -1,63 +1,127 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Calculatrice scientifique</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scientific Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <main class="calculatrice">
+        <!-- header -->
+        <header class="header">
+            <div>
+                <h1>Scientific Calculator</h1>
+                <p>Advanced Mathematics</p>
+            </div>
+            <button class="theme-btn" onclick="changerTheme()" id="theme-btn">
+                🌙
+            </button>
+        </header>
+        <!-- Écran -->
+        <section class="ecran">
+            <div id="historique" class="historique"></div>
+            <div id="affichage" class="affichage">0</div>
+            <div class="ecran-actions">
+                <button onclick="toutEffacer()">AC</button>
+                <button onclick="effacer()">DEL</button>
+            </div>
+        </section>
+        <!-- Options -->
+        <section class="options">
+            <button class="btn mode-btn" id="btn-mode"
+                onclick="changerMode()">DEG</button>
+            <button class="btn memory" onclick="memoire('MC')">MC</button>
+            <button class="btn memory" onclick="memoire('MR')">MR</button>
+            <button class="btn memory" onclick="memoire('M+')">M+</button>
+            <button class="btn memory" onclick="memoire('M-')">M-</button>
+        </section>
+        <!-- Clavier scientifique -->
+        <section class="touches">
+            <!-- Trigonométrie -->
+            <button class="btn sci" onclick="ajouter('sin(')">sin</button>
+            <button class="btn sci" onclick="ajouter('cos(')">cos</button>
+            <button class="btn sci" onclick="ajouter('tan(')">tan</button>
+            <button class="btn sci" onclick="ajouter('asin(')">sin⁻¹</button>
+            <button class="btn sci" onclick="ajouter('acos(')">cos⁻¹</button>
+            <!-- Fonctions scientifiques -->
+            <button class="btn sci" onclick="ajouter('atan(')">tan⁻¹</button>
+            <button class="btn sci" onclick="ajouter('log(')">log</button>
+            <button class="btn sci" onclick="ajouter('ln(')">ln</button>
+            <button class="btn sci" onclick="ajouter('√(')">√</button>
+            <button class="btn sci" onclick="ajouter('∛(')">∛</button>
+            <!-- Puissances -->
+            <button class="btn sci" onclick="ajouter('^2')">x²</button>
+            <button class="btn sci" onclick="ajouter('^3')">x³</button>
+            <button class="btn sci" onclick="ajouter('^')">xʸ</button>
+            <button class="btn sci" onclick="ajouter('10^(')">10ˣ</button>
+            <button class="btn sci" onclick="ajouter('2^(')">2ˣ</button>
+            <!-- Constantes -->
+            <button class="btn sci" onclick="ajouter('π')">π</button>
+            <button class="btn sci" onclick="ajouter('e')">e</button>
+            <button class="btn sci" onclick="ajouter('!')">n!</button>
+            <button class="btn sci" onclick="ajouter('abs(')">abs</button>
+            <button class="btn sci" onclick="ajouter('1/(')">1/x</button>
+            <!-- Autres fonctions -->
+            <button class="btn sci" onclick="ajouter('floor(')">floor</button>
+            <button class="btn sci" onclick="ajouter('ceil(')">ceil</button>
+            <button class="btn sci" onclick="ajouter('round(')">round</button>
+            <button class="btn sci" onclick="ajouter('(')">(</button>
+            <button class="btn sci" onclick="ajouter(')')">)</button>
+            <!-- Commandes et opérateurs -->
+            <button class="btn action" onclick="toutEffacer()">AC</button>
+            <button class="btn action" onclick="effacer()">DEL</button>
+            <button class="btn op" onclick="ajouter('%')">%</button>
+            <button class="btn op" onclick="ajouter('/')">÷</button>
+            <button class="btn op" onclick="ajouter('*')">×</button>
+            <!-- Chiffres -->
+            <button class="btn" onclick="ajouter('7')">7</button>
+            <button class="btn" onclick="ajouter('8')">8</button>
+            <button class="btn" onclick="ajouter('9')">9</button>
+            <button class="btn op" onclick="ajouter('-')">−</button>
+            <button class="btn op" onclick="ajouter('+')">+</button>
 
-  <main class="calculatrice">
+            <button class="btn" onclick="ajouter('4')">4</button>
+            <button class="btn" onclick="ajouter('5')">5</button>
+            <button class="btn" onclick="ajouter('6')">6</button>
+            <button class="btn" onclick="ajouter('.')">.</button>
+            <button class="btn" onclick="ajouter('0')">0</button>
+            <!-- Dernières fonctions -->
+            <button class="btn" onclick="ajouter('±')">±</button>
+            <button class="btn" onclick="ajouter('Ans')">Ans</button>
+            <button class="btn" onclick="ajouter('EXP')">EXP</button>
+            <button class="btn egal" onclick="calculer()">=</button>
 
-    <section class="ecran">
-      <div id="historique" class="historique"></div>
-      <div id="affichage" class="affichage">0</div>
-    </section>
+        </section>
+        <!-- Historique -->
+        <section class="historique-section">
 
-    <div class="mode">
-      <button id="btn-mode" class="btn mode-btn" onclick="changerMode()">DEG</button>
-    </div>
+            <div class="historique-header">
 
-    <section class="touches">
+                <h2>Calculation History</h2>
 
-      <!-- Fonctions scientifiques -->
-      <button class="btn sci" onclick="ajouter('sin(')">sin</button>
-      <button class="btn sci" onclick="ajouter('cos(')">cos</button>
-      <button class="btn sci" onclick="ajouter('tan(')">tan</button>
-      <button class="btn sci" onclick="ajouter('log(')">log</button>
-      <button class="btn sci" onclick="ajouter('ln(')">ln</button>
-      <button class="btn sci" onclick="ajouter('√(')">√</button>
-      <button class="btn sci" onclick="ajouter('^')">xʸ</button>
-      <button class="btn sci" onclick="ajouter('π')">π</button>
-      <button class="btn sci" onclick="ajouter('e')">e</button>
-      <button class="btn sci" onclick="ajouter('!')">n!</button>
+                <button class="clear-history"
+                    onclick="viderHistorique()">
+                    Clear
+                </button>
 
-      <!-- Clavier principal -->
-      <button class="btn action" onclick="toutEffacer()">AC</button>
-      <button class="btn action" onclick="effacer()">⌫</button>
-      <button class="btn op" onclick="ajouter('(')">(</button>
-      <button class="btn op" onclick="ajouter(')')">)</button>
-      <button class="btn op" onclick="ajouter('/')">÷</button>
-      <button class="btn" onclick="ajouter('7')">7</button>
-      <button class="btn" onclick="ajouter('8')">8</button>
-      <button class="btn" onclick="ajouter('9')">9</button>
-      <button class="btn op" onclick="ajouter('*')">×</button>
-      <button class="btn op" onclick="ajouter('%')">%</button>
-      <button class="btn" onclick="ajouter('4')">4</button>
-      <button class="btn" onclick="ajouter('5')">5</button>
-      <button class="btn" onclick="ajouter('6')">6</button>
-      <button class="btn op" onclick="ajouter('-')">−</button>
-      <button class="btn op" onclick="ajouter('+')">+</button>
-      <button class="btn" onclick="ajouter('1')">1</button>
-      <button class="btn" onclick="ajouter('2')">2</button>
-      <button class="btn" onclick="ajouter('3')">3</button>
-      <button class="btn" onclick="ajouter('.')">.</button>
-      <button class="btn" onclick="ajouter('0')">0</button>
-      <button class="btn egal" onclick="calculer()">=</button>
-    </section>
-  </main>
+            </div>
 
-  <script src="script.js"></script>
+            <ul id="liste-historique"></ul>
+
+        </section>
+
+        <!-- Pied de page -->
+        <footer>
+            <p>Scientific Calculator © 2026</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
 </body>
+
 </html>
